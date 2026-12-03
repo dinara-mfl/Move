@@ -22,7 +22,7 @@ jobs:
       - name: Install, lint and build
         working-directory: frontend
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run lint
           npm run build
       - name: Cache SonarQube packages
@@ -36,8 +36,10 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
+          projectBaseDir: frontend
           args: >
             -Dsonar.organization=dinara-mfl
             -Dsonar.projectKey=dinara-mfl_Move_frontend
-            -Dsonar.sources=./frontend/src
-            -Dsonar.coverage.exclusions=frontend/src/**
+            -Dsonar.sources=src
+            -Dsonar.exclusions=node_modules/**,dist/**
+            -Dsonar.coverage.exclusions=src/**
