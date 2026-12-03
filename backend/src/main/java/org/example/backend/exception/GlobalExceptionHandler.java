@@ -6,6 +6,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.security.core.AuthenticationException;
 
 import java.time.Instant;
 
@@ -29,6 +30,11 @@ public class GlobalExceptionHandler {
                 .findFirst()
                 .orElse("Ungültige Eingabe");
         return build(HttpStatus.BAD_REQUEST, message);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleAuthentication(AuthenticationException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "E-Mail oder Passwort ist falsch");
     }
 
     private ResponseEntity<ErrorResponse> build(HttpStatus status, String message) {
