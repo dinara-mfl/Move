@@ -26,4 +26,10 @@ public class UserService {
                 .map(UserResponse::from)
                 .orElseThrow(() -> new NotFoundException("Benutzer mit ID " + id + " nicht gefunden"));
     }
+
+    public UserResponse getUserByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .map(UserResponse::from)
+                .orElseThrow(() -> new NotFoundException("Benutzer mit E-Mail " + email + " nicht gefunden"));
+    }
 }

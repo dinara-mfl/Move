@@ -53,4 +53,21 @@ class UserServiceTest {
                 .isInstanceOf(NotFoundException.class)
                 .hasMessageContaining("42");
     }
+
+    @Test
+    void getUserByEmail_returnsUser_whenExists() {
+        when(userRepository.findByEmail("anna@move.de")).thenReturn(Optional.of(anna));
+
+        UserResponse result = userService.getUserByEmail("anna@move.de");
+
+        assertThat(result.id()).isEqualTo("1");
+    }
+
+    @Test
+    void getUserByEmail_throwsNotFound_whenMissing() {
+        when(userRepository.findByEmail("x@move.de")).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> userService.getUserByEmail("x@move.de"))
+                .isInstanceOf(NotFoundException.class);
+    }
 }

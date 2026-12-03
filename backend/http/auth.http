@@ -1,0 +1,97 @@
+### 0. CSRF-Token holen (immer zuerst ausführen!)
+GET http://localhost:8080/api/auth/csrf
+
+> {% client.global.set("xsrf", response.body.token); %}
+
+### 1. Server läuft?
+GET http://localhost:8080/api/health
+
+### 2. Als Schülerin registrieren
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "firstName": "Anna",
+  "lastName": "Schmidt",
+  "email": "anna@move.de",
+  "password": "geheim123"
+}
+
+### 3. Gleiche E-Mail nochmal -> 409 Conflict
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "firstName": "Anna",
+  "lastName": "Schmidt",
+  "email": "anna@move.de",
+  "password": "geheim123"
+}
+
+### 4. Ungültige Daten -> 400 Bad Request
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "firstName": "",
+  "lastName": "Schmidt",
+  "email": "keine-mail",
+  "password": "123"
+}
+
+### 5. Wer bin ich? (ohne Login -> 401)
+GET http://localhost:8080/api/auth/me
+
+### 6. Login als Schülerin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "email": "anna@move.de",
+  "password": "geheim123"
+}
+
+### 7. Wer bin ich? (nach Login -> 200 + Anna)
+GET http://localhost:8080/api/auth/me
+
+### 8. Logout (danach ist der CSRF-Token ungültig -> Schritt 9)
+POST http://localhost:8080/api/auth/logout
+X-CSRF-TOKEN: {{xsrf}}
+
+### 9. Neuen CSRF-Token holen
+GET http://localhost:8080/api/auth/csrf
+
+> {% client.global.set("xsrf", response.body.token); %}
+
+### 10. Login als Admin
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "email": "admin@move.de",
+  "password": "Admin123!"
+}
+
+### 11. Falsches Passwort -> 401
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{xsrf}}
+
+{
+  "email": "admin@move.de",
+  "password": "falsch"
+}
+
+### 12. Ohne CSRF-Token -> 403 Forbidden
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@move.de",
+  "password": "Admin123!"
+}
