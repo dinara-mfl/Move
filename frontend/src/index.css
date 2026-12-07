@@ -565,3 +565,42 @@ a:hover { color: var(--primary-hover); }
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+
+/* ---------- User-Chip in der Navbar ---------- */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.user-chip-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.user-chip-text strong { font-size: 0.9rem; }
+.user-chip-text small { color: var(--text-muted); font-size: 0.75rem; }
+
+.nav-actions-mobile .btn { width: 100%; }
+
+@media (width <= 760px) {
+    .user-chip.hide-mobile { display: none; }
+    .nav-actions-mobile:has(> :only-child) { grid-template-columns: 1fr; }
+}
