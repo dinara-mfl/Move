@@ -156,8 +156,8 @@ a:hover { color: var(--primary-hover); }
     width: 36px;
     height: 36px;
     border-radius: 11px;
-    background: linear-gradient(135deg, var(--primary), #8b8188);
-    color: #fff;
+    background: var(--primary);
+    color: var(--on-primary);
     font-size: 1.05rem;
 }
 
@@ -519,7 +519,8 @@ a:hover { color: var(--primary-hover); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    :root { --transition: 0ms; }
+    .spinner { animation-duration: 2s; }
 }
 
 /* ---------- Alerts ---------- */
