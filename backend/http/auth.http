@@ -95,3 +95,6 @@ Content-Type: application/json
   "email": "admin@move.de",
   "password": "Admin123!"
 }
+
+### 13. Admin: alle Schüler:innen (nach Login als Admin -> 200)
+GET http://localhost:8080/api/admin/users?role=STUDENT
