@@ -20,6 +20,10 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
 
     public UserResponse register(RegisterRequest request) {
+        return createUser(request, Role.STUDENT);
+    }
+
+    public UserResponse createUser(RegisterRequest request, Role role) {
         if (userRepository.existsByEmail(request.email())) {
             throw new ConflictException("Diese E-Mail-Adresse ist bereits registriert");
         }
@@ -30,7 +34,7 @@ public class AuthService {
                 request.lastName().trim(),
                 request.email(),
                 passwordEncoder.encode(request.password()),
-                Role.STUDENT,
+                role,
                 Instant.now()
         );
 

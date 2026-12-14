@@ -58,4 +58,15 @@ class AuthServiceTest {
                 .isInstanceOf(ConflictException.class);
         verify(userRepository, never()).save(any());
     }
+
+    @Test
+    void createUser_savesTeacher_whenRoleTeacher() {
+        when(userRepository.existsByEmail("anna@move.de")).thenReturn(false);
+        when(passwordEncoder.encode("geheim123")).thenReturn("HASH");
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        UserResponse result = authService.createUser(request, Role.TEACHER);
+
+        assertThat(result.role()).isEqualTo(Role.TEACHER);
+    }
 }
