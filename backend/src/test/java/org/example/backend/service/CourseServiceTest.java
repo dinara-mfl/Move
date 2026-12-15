@@ -10,6 +10,7 @@ import org.example.backend.model.Role;
 import org.example.backend.model.User;
 import org.example.backend.repository.CourseRepository;
 import org.example.backend.repository.UserRepository;
+import org.example.backend.exception.ConflictException;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 
@@ -31,7 +32,8 @@ class CourseServiceTest {
 
     private final CourseRepository courseRepository = mock(CourseRepository.class);
     private final UserRepository userRepository = mock(UserRepository.class);
-    private final CourseService courseService = new CourseService(courseRepository, userRepository);
+    private final ScheduleValidator scheduleValidator = new ScheduleValidator(courseRepository);
+    private final CourseService courseService = new CourseService(courseRepository, userRepository, scheduleValidator);
 
     private final User lena = new User("t1", "Lena", "Wolf", "lena@move.de", "hash", Role.TEACHER, Instant.now());
     private final User anna = new User("s1", "Anna", "Schmidt", "anna@move.de", "hash", Role.STUDENT, Instant.now());
@@ -161,5 +163,15 @@ class CourseServiceTest {
 
         assertThatThrownBy(() -> courseService.deleteCourse("x")).isInstanceOf(NotFoundException.class);
         verify(courseRepository, never()).deleteById(any());
+    }
+
+    @Test
+    void createCourse_throwsConflict_whenTeacherAlreadyTeachesAtThatTime() {
+        when(userRepository.findById("t1")).thenReturn(Optional.of(lena));
+        when(courseRepository.findAllByWeekday(DayOfWeek.MONDAY))
+                .thenReturn(List.of(course("c1", DayOfWeek.MONDAY, "18:00")));
+
+        assertThatThrownBy(() -> courseService.createCourse(request)).isInstanceOf(ConflictException.class);
+        verify(courseRepository, never()).save(any());
     }
 }

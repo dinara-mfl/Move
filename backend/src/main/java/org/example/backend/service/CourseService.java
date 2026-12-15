@@ -28,6 +28,7 @@ public class CourseService {
 
     private final CourseRepository courseRepository;
     private final UserRepository userRepository;
+    private final ScheduleValidator scheduleValidator;
 
     public List<CourseResponse> getAllCourses() {
         List<Course> courses = courseRepository.findAll();
@@ -50,6 +51,7 @@ public class CourseService {
 
     public CourseResponse createCourse(CourseRequest request) {
         User teacher = requireTeacher(request.teacherId());
+        scheduleValidator.validate(null, request, fullName(teacher));
         Course saved = courseRepository.save(toCourse(null, request, Instant.now()));
         return CourseResponse.from(saved, fullName(teacher));
     }
@@ -57,6 +59,7 @@ public class CourseService {
     public CourseResponse updateCourse(String id, CourseRequest request) {
         Course existing = findCourse(id);
         User teacher = requireTeacher(request.teacherId());
+        scheduleValidator.validate(id, request, fullName(teacher));
         Course saved = courseRepository.save(toCourse(id, request, existing.createdAt()));
         return CourseResponse.from(saved, fullName(teacher));
     }
