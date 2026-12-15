@@ -174,4 +174,25 @@ class CourseServiceTest {
         assertThatThrownBy(() -> courseService.createCourse(request)).isInstanceOf(ConflictException.class);
         verify(courseRepository, never()).save(any());
     }
+
+    @Test
+    void getCoursesForTeacher_returnsOnlyOwnCoursesSorted() {
+        when(userRepository.findByEmail("lena@move.de")).thenReturn(Optional.of(lena));
+        when(courseRepository.findAllByTeacherId("t1")).thenReturn(List.of(
+                course("c2", DayOfWeek.FRIDAY, "10:00"),
+                course("c1", DayOfWeek.MONDAY, "18:00")));
+
+        List<CourseResponse> result = courseService.getCoursesForTeacher("lena@move.de");
+
+        assertThat(result).extracting(CourseResponse::id).containsExactly("c1", "c2");
+        assertThat(result).allMatch(c -> c.teacherName().equals("Lena Wolf"));
+    }
+
+    @Test
+    void getCoursesForTeacher_throwsNotFound_whenUserMissing() {
+        when(userRepository.findByEmail("x@move.de")).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> courseService.getCoursesForTeacher("x@move.de"))
+                .isInstanceOf(NotFoundException.class);
+    }
 }

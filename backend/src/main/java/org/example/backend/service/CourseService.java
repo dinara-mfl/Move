@@ -41,6 +41,16 @@ public class CourseService {
                 .toList();
     }
 
+    public List<CourseResponse> getCoursesForTeacher(String email) {
+        User teacher = userRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException("Benutzer mit E-Mail " + email + " nicht gefunden"));
+
+        return courseRepository.findAllByTeacherId(teacher.id()).stream()
+                .sorted(Comparator.comparing(Course::weekday).thenComparing(Course::startTime))
+                .map(course -> CourseResponse.from(course, fullName(teacher)))
+                .toList();
+    }
+
     public CourseResponse getCourse(String id) {
         Course course = findCourse(id);
         String teacherName = userRepository.findById(course.teacherId())
