@@ -28,3 +28,23 @@ export function formatSchedule(course) {
     const day = WEEKDAYS.find((d) => d.value === course.weekday)?.short ?? ''
     return `${day} ${course.startTime} · ${course.durationMinutes} Min.`
 }
+
+function toMinutes(time) {
+    const [hours, minutes] = time.split(':').map(Number)
+    return hours * 60 + minutes
+}
+
+function formatMinutes(total) {
+    const hours = String(Math.floor(total / 60)).padStart(2, '0')
+    const minutes = String(total % 60).padStart(2, '0')
+    return `${hours}:${minutes}`
+}
+
+export function formatTimeRange(course) {
+    const start = toMinutes(course.startTime)
+    return `${course.startTime}–${formatMinutes(start + course.durationMinutes)}`
+}
+
+export function todayWeekday() {
+    return WEEKDAYS[(new Date().getDay() + 6) % 7].value
+}
