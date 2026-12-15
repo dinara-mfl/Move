@@ -1,0 +1,20 @@
+import axios from 'axios'
+
+export async function fetchCourses() {
+    const { data } = await axios.get('/api/courses')
+    return data
+}
+
+export async function createCourse(course) {
+    const { data } = await axios.post('/api/admin/courses', course)
+    return data
+}
+
+export async function updateCourse(id, course) {
+    const { data } = await axios.put(`/api/admin/courses/${id}`, course)
+    return data
+}
+
+export async function deleteCourse(id) {
+    await axios.delete(`/api/admin/courses/${id}`)
+}
