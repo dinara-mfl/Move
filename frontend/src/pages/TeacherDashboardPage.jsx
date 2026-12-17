@@ -55,7 +55,7 @@ export default function TeacherDashboardPage() {
                         <ComingSoon text="Dir sind noch keine Kurse zugewiesen. Die Verwaltung trägt dich im Stundenplan ein." />
                     ) : (
                         <div className="grid grid-3">
-                            {courses.map((course) => <CourseCard key={course.id} course={course} />)}
+                            {courses.map((course) => <CourseCard key={course.id} course={course} showLink={false} />)}
                         </div>
                     )}
                 </>
