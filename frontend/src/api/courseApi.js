@@ -18,3 +18,8 @@ export async function updateCourse(id, course) {
 export async function deleteCourse(id) {
     await axios.delete(`/api/admin/courses/${id}`)
 }
+
+export async function fetchMyCourses() {
+    const { data } = await axios.get('/api/teacher/courses')
+    return data
+}
