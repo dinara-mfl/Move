@@ -896,3 +896,31 @@ a:hover { color: var(--primary-hover); }
 @media (width <= 900px) {
     .course-detail { grid-template-columns: 1fr; }
 }
+
+/* ---------- Meine Buchungen ---------- */
+.booking-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.booking {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+}
+
+.booking-date, .booking-info { display: flex; flex-direction: column; gap: 0.15rem; }
+.booking-actions { display: flex; justify-content: flex-end; }
+.booking.is-cancelled { opacity: 0.6; }
+.booking.is-cancelled .booking-info strong { text-decoration: line-through; }
+
+.history { margin-top: 2rem; }
+.history summary { cursor: pointer; font-weight: 700; margin-bottom: 1rem; color: var(--text-muted); }
+.history summary:hover { color: var(--text); }
+
+.section-toolbar .section-title { margin: 0; }
+.section-toolbar + .booking-list, .section-toolbar + .empty-state { margin-top: 1rem; }
+
+@media (width <= 760px) {
+    .booking { grid-template-columns: 1fr; gap: 0.5rem; }
+    .booking-actions { justify-content: flex-start; }
+}
