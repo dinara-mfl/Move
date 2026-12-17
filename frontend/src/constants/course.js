@@ -48,3 +48,18 @@ export function formatTimeRange(course) {
 export function todayWeekday() {
     return WEEKDAYS[(new Date().getDay() + 6) % 7].value
 }
+
+const DATE_FORMAT = new Intl.DateTimeFormat('de-DE', {
+    weekday: 'short',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+})
+
+export function formatDate(isoDate) {
+    return DATE_FORMAT.format(new Date(`${isoDate}T00:00:00`))
+}
+
+export function isUpcoming(booking) {
+    return new Date(`${booking.date}T${booking.startTime}:00`) > new Date()
+}
