@@ -10,6 +10,7 @@ import StudentDashboardPage from './pages/StudentDashboardPage.jsx'
 import TeacherDashboardPage from './pages/TeacherDashboardPage.jsx'
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import CourseDetailPage from './pages/CourseDetailPage.jsx'
 
 export default function App() {
     return (
@@ -17,6 +18,7 @@ export default function App() {
             <Route element={<Layout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/kurse" element={<CoursesPage />} />
+                <Route path="/kurse/:courseId" element={<CourseDetailPage />} />
                 <Route path="/stundenplan" element={<SchedulePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/registrieren" element={<RegisterPage />} />

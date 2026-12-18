@@ -23,3 +23,8 @@ export async function fetchMyCourses() {
     const { data } = await axios.get('/api/teacher/courses')
     return data
 }
+
+export async function fetchCourse(id) {
+    const { data } = await axios.get(`/api/courses/${id}`)
+    return data
+}

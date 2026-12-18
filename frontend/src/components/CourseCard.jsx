@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom'
 import { ClockIcon, PinIcon, UserIcon, UsersIcon } from './Icons.jsx'
 import { formatSchedule, levelLabel, weekdayLabel } from '../constants/course.js'
 
-export default function CourseCard({ course }) {
+export default function CourseCard({ course, showLink = true }) {
     return (
         <article className="card course-card">
             <div className="course-card-badges">
@@ -18,6 +19,12 @@ export default function CourseCard({ course }) {
                 <li><UserIcon /> {course.teacherName}</li>
                 <li><UsersIcon /> {course.capacity} Plätze</li>
             </ul>
+
+            {showLink && (
+                <Link to={`/kurse/${course.id}`} className="btn btn-secondary btn-block">
+                    Termine & Buchung
+                </Link>
+            )}
         </article>
     )
 }

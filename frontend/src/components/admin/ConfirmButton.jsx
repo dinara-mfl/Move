@@ -1,7 +1,6 @@
 import { useState } from 'react'
 
-export default function ConfirmButton({ label = 'Löschen', onConfirm }) {
-    const [confirming, setConfirming] = useState(false)
+export default function ConfirmButton({ label = 'Löschen', confirmLabel = 'Ja, löschen', onConfirm }) {    const [confirming, setConfirming] = useState(false)
     const [busy, setBusy] = useState(false)
 
     const reset = () => {
@@ -25,7 +24,7 @@ export default function ConfirmButton({ label = 'Löschen', onConfirm }) {
     return (
         <span className="confirm-group">
       <button type="button" className="btn btn-sm btn-danger" onClick={handleConfirm} disabled={busy}>
-        {busy ? '…' : 'Ja, löschen'}
+        {busy ? '…' : confirmLabel}
       </button>
       <button type="button" className="btn btn-sm btn-ghost" onClick={() => setConfirming(false)} disabled={busy}>
         Abbrechen
